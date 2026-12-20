@@ -1,0 +1,346 @@
+/* ====== Dasar & latar belakang aplikasi ====== */
+html {
+    --lumo-clickable-cursor: pointer;
+}
+
+body {
+    background: #F8FAFC;
+}
+
+vaadin-app-layout::part(navbar) {
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+vaadin-app-layout::part(drawer) {
+    background: #FFFFFF;
+    border-right: 1px solid #E2E8F0;
+}
+
+vaadin-button,
+vaadin-menu-bar-button,
+vaadin-menu-bar-item,
+vaadin-context-menu-item,
+vaadin-tab,
+vaadin-drawer-toggle,
+vaadin-upload-button,
+vaadin-side-nav-item::part(item),
+vaadin-grid-sorter,
+vaadin-grid-sorter::part(content),
+a[router-link],
+vaadin-avatar,
+vaadin-checkbox {
+    cursor: pointer;
+}
+
+vaadin-button[disabled],
+vaadin-menu-bar-button[disabled],
+vaadin-menu-bar-item[disabled],
+vaadin-context-menu-item[disabled],
+vaadin-tab[disabled],
+vaadin-drawer-toggle[disabled],
+vaadin-upload-button[disabled] {
+    cursor: not-allowed;
+}
+
+/* ====== Navigasi Tab Utama ====== */
+.cf-main-tabs {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 0.25rem 0.5rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+/* ====== Grid Responsif ====== */
+.cf-two-col {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.cf-four-col {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+}
+
+@media (max-width: 1024px) {
+    .cf-four-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 820px) {
+    .cf-two-col,
+    .cf-four-col {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ====== Kartu & Hasil ====== */
+.cf-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    padding: 1rem 1.2rem;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.cf-card-title {
+    display: block;
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: #0F172A;
+    margin-bottom: 0.4rem;
+}
+
+.cf-stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.25rem;
+}
+
+.cf-stat-label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #64748B;
+}
+
+.cf-stat-value {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.cf-live-clock {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #1D4ED8;
+    letter-spacing: 0.03em;
+}
+
+.cf-argo-timer {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 2.3rem;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.cf-stat-sub {
+    font-size: 0.78rem;
+    color: #64748B;
+}
+
+.cf-result-box {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.cf-golden-box {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    color: #065F46;
+    font-weight: 600;
+    box-sizing: border-box;
+}
+
+.cf-disclaimer {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #92400E;
+    background: #FEF3C7;
+    border: 1px solid #FDE68A;
+    border-radius: 8px;
+    padding: 0.35rem 0.75rem;
+}
+
+.cf-quick-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.cf-step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.cf-step-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    background: #F8FAFC;
+}
+
+.cf-step-item-done {
+    background: #F0FDF4;
+    border-color: #BBF7D0;
+}
+
+.cf-step-main {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    flex: 1 1 260px;
+}
+
+.cf-step-day {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #334155;
+    background: #E2E8F0;
+    padding: 0.16rem 0.5rem;
+    border-radius: 6px;
+}
+
+.cf-step-time {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: #0F172A;
+}
+
+.cf-step-note {
+    font-size: 0.9rem;
+    color: #334155;
+}
+
+.cf-empty-box {
+    padding: 1.2rem;
+    text-align: center;
+    color: #64748B;
+    background: #F8FAFC;
+    border: 1px dashed #CBD5E1;
+    border-radius: 10px;
+}
+
+/* ====== Header & footer modal ====== */
+.cf-dialog::part(header) {
+    background: #2563EB;
+    color: #FFFFFF;
+}
+
+.cf-dialog::part(title),
+.cf-dialog::part(header-content),
+.cf-dialog [slot="header-content"] vaadin-button,
+.cf-dialog [slot="title"] {
+    color: #FFFFFF;
+}
+
+.cf-dialog-badge {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #FFFFFF !important;
+}
+
+.cf-dialog::part(footer) {
+    background: #F3F4F6;
+    border-top: 1px solid #D1D5DB;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+/* ====== Loading indicator glowing bar ====== */
+.v-loading-indicator {
+    height: 4px !important;
+    background: linear-gradient(90deg, transparent, #2563EB, #60A5FA, #2563EB, transparent) !important;
+    background-size: 200% 100% !important;
+    box-shadow: 0 0 10px 2px rgba(37, 99, 235, 0.6);
+    animation: cf-glow 1.2s linear infinite;
+}
+
+@keyframes cf-glow {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.cf-grid {
+    min-height: 240px;
+    max-height: 360px;
+}
+
+.cf-app-title {
+    font-size: 1.2rem !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+    color: #0F172A;
+}
+
+.cf-login-wrap {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+}
+
+/* ====== Neraca 24 Jam & Waktu Kosong ====== */
+.cf-three-col {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+@media (max-width: 960px) {
+    .cf-three-col {
+        grid-template-columns: 1fr;
+    }
+}
+
+.cf-day-bar {
+    width: 100%;
+    height: 18px;
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+    background: #E2E8F0;
+    border: 1px solid #CBD5E1;
+}
+
+.cf-day-seg {
+    height: 100%;
+    transition: width 0.25s ease;
+}
+
+.cf-legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.1rem;
+    font-size: 0.8rem;
+    color: #475569;
+    margin-top: 0.45rem;
+}
+
+.cf-legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    margin-right: 0.35rem;
+}
