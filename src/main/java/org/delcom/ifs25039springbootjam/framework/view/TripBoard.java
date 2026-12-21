@@ -205,13 +205,24 @@ public class TripBoard extends VerticalLayout {
         super.onAttach(attachEvent);
         if (!readOnly && liveTickAction != null) {
             UI ui = attachEvent.getUI();
-            ui.setPollInterval(1000);
+            ui.setPollInterval(argoRunning ? 1000 : -1);
             pollRegistration = ui.addPollListener(ev -> liveTickAction.run());
+            getElement().executeJs(
+                    "if(window.__jamClockTimer){clearInterval(window.__jamClockTimer);}"
+                            + "window.__jamClockTimer=setInterval(function(){"
+                            + "var now=new Date();"
+                            + "document.querySelectorAll('[data-live-zone]').forEach(function(el){"
+                            + "try{el.textContent=new Intl.DateTimeFormat('en-GB',"
+                            + "{timeZone:el.getAttribute('data-live-zone'),hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);}catch(e){}"
+                            + "});"
+                            + "},1000);");
         }
     }
 
     @Override
     protected void onDetach(DetachEvent detachEvent) {
+        getElement().executeJs(
+                "if(window.__jamClockTimer){clearInterval(window.__jamClockTimer);window.__jamClockTimer=null;}");
         if (pollRegistration != null) {
             pollRegistration.remove();
             pollRegistration = null;
@@ -221,6 +232,13 @@ public class TripBoard extends VerticalLayout {
             ui.setPollInterval(-1);
         }
         super.onDetach(detachEvent);
+    }
+
+    private static void setPollIntervalSafe(int ms) {
+        UI ui = UI.getCurrent();
+        if (ui != null) {
+            ui.setPollInterval(ms);
+        }
     }
 
     // ------------------------------------------------------------------ Tab 0: Live Sekarang (Real-Time)
@@ -311,11 +329,18 @@ public class TripBoard extends VerticalLayout {
 
         this.refreshArgoAction = updateArgoDisplay;
 
-        startBtn.addClickListener(e -> argoRunning = true);
-        pauseBtn.addClickListener(e -> argoRunning = false);
+        startBtn.addClickListener(e -> {
+            argoRunning = true;
+            setPollIntervalSafe(1000);
+        });
+        pauseBtn.addClickListener(e -> {
+            argoRunning = false;
+            setPollIntervalSafe(-1);
+        });
         resetBtn.addClickListener(e -> {
             argoRunning = false;
             argoSeconds = 0;
+            setPollIntervalSafe(-1);
             updateArgoDisplay.run();
         });
         participantsField.addValueChangeListener(e -> updateArgoDisplay.run());
@@ -333,6 +358,7 @@ public class TripBoard extends VerticalLayout {
                 timeToolsUseCase.recordEntry(ownerId, argoMode.getValue(), title, mins);
                 argoRunning = false;
                 argoSeconds = 0;
+                setPollIntervalSafe(-1);
                 updateArgoDisplay.run();
                 if (reloadTimeBankAction != null) {
                     reloadTimeBankAction.run();
@@ -584,6 +610,7 @@ public class TripBoard extends VerticalLayout {
     }
 
     private static void updateZoneClock(Instant now, String zoneId, Span clockSpan, Span statusSpan) {
+        clockSpan.getElement().setAttribute("data-live-zone", zoneId);
         ZonedDateTime zdt = ZonedDateTime.ofInstant(now, ZoneId.of(zoneId));
         clockSpan.setText(CLOCK_HMS.format(zdt));
         int h = zdt.getHour();

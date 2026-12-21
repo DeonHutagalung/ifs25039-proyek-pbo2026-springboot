@@ -109,7 +109,7 @@ vaadin-upload-button[disabled] {
 .cf-stat-label {
     font-size: 0.84rem;
     font-weight: 600;
-    color: #64748B;
+    color: #475569;
 }
 
 .cf-stat-value {
@@ -135,7 +135,7 @@ vaadin-upload-button[disabled] {
 
 .cf-stat-sub {
     font-size: 0.78rem;
-    color: #64748B;
+    color: #475569;
 }
 
 .cf-result-box {
