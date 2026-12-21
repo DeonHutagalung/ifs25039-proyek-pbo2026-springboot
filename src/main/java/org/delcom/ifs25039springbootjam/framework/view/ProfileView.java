@@ -15,6 +15,7 @@ import com.vaadin.flow.component.upload.Upload;
 import com.vaadin.flow.component.upload.receivers.MemoryBuffer;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
+import com.vaadin.flow.router.RouteAlias;
 import org.delcom.ifs25039springbootjam.adapter.presenter.JamPresenter;
 import org.delcom.ifs25039springbootjam.adapter.storage.FileStorage;
 import org.delcom.ifs25039springbootjam.domain.entity.Chronotype;
@@ -29,6 +30,7 @@ import java.io.IOException;
 
 /** Pengaturan profil: nama, password baru, foto, chronotype, target bulanan, jam kerja per bulan. */
 @Route(value = "profile", layout = MainLayout.class)
+@RouteAlias(value = "settings", layout = MainLayout.class)
 @PageTitle("Profil | Jam Saya")
 public class ProfileView extends VerticalLayout {
 

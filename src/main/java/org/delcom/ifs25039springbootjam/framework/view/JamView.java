@@ -3,6 +3,7 @@ package org.delcom.ifs25039springbootjam.framework.view;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
+import com.vaadin.flow.router.RouteAlias;
 import org.delcom.ifs25039springbootjam.adapter.presenter.JamPresenter;
 import org.delcom.ifs25039springbootjam.adapter.storage.FileStorage;
 import org.delcom.ifs25039springbootjam.domain.entity.User;
@@ -17,6 +18,7 @@ import java.time.Clock;
 
 /** Halaman utama bertab: Siklus Tidur, Zona Rapat, Waktu Mundur, Nilai Waktu, & Jadwal Tersimpan. */
 @Route(value = "", layout = MainLayout.class)
+@RouteAlias(value = "dashboard", layout = MainLayout.class)
 @PageTitle("Jam Saya | Kalkulator Waktu & Produktivitas")
 public class JamView extends VerticalLayout {
 
